@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "data-cdc-merger"
+version = "0.1.0"
+description = "CDC stream merger into state tables."
+readme = "README.md"
+keywords = ["python", "change-data-capture", "cdc", "data-pipelines", "event-streaming", "data-engineering", "state-management"]
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Mohamed Ali" }]
+dependencies = [
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "ruff>=0.7",
+]
+
+[project.scripts]
+data-cdc-merger = "data_cdc_merger.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/data_cdc_merger"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
